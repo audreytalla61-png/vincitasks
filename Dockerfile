@@ -38,7 +38,8 @@ COPY app/ ./app/
 COPY wsgi.py .
 
 # Permissions
-RUN chown -R appuser:appuser /app /tmp
+RUN chown -R appuser:appuser /app \
+    && chown appuser:appuser /tmp
 
 USER 10001
 
