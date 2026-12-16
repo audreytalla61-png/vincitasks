@@ -7,6 +7,10 @@ on:
   pull_request:
     branches: [main]
 
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
@@ -66,38 +70,3 @@ jobs:
           name: rapport-tests-python-${{ matrix.python-version }}
           path: rapport-tests.xml
           if-no-files-found: warn
-
-name: CI
-
-on:
-  push:
-    branches: [main]
-  pull_request:
-    branches: [main]
-
-# Annulation des anciennes exécutions
-concurrency:
-  group: ci-${{ github.ref }}
-  cancel-in-progress: true
-
-permissions:
-  contents: read
-
-jobs:
-  lint:
-    name: Lint (Ruff)
-    runs-on: ubuntu-latest
-
-    # Conserve ici tes étapes Ruff existantes
-
-  test:
-    name: Tests Python ${{ matrix.python-version }}
-    needs: lint
-    runs-on: ubuntu-latest
-
-    strategy:
-      fail-fast: false
-      matrix:
-        python-version: ["3.11", "3.12"]
-
-    # Conserve ici tes étapes de tests et d'archivage
