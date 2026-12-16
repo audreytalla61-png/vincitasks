@@ -8,12 +8,21 @@ on:
 
 permissions:
   contents: read
-  packages: write
 
 jobs:
+
+  # 1. Construction et publication de l'image
   image:
     name: Build and Push Docker Image
     runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+      packages: write
+
+    outputs:
+      version: ${{ steps.meta.outputs.version }}
+      digest: ${{ steps.build.outputs.digest }}
 
     steps:
       - name: Checkout du code
@@ -39,6 +48,7 @@ jobs:
             type=semver,pattern={{version}}
 
       - name: Construire et publier l'image
+        id: build
         uses: docker/build-push-action@v6
         with:
           context: .
@@ -49,3 +59,87 @@ jobs:
             APP_VERSION=${{ steps.meta.outputs.version }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
+
+
+  # 2. Déploiement en recette
+  deploy-recette:
+    name: Déploiement en recette
+    needs: image
+    runs-on: ubuntu-latest
+    environment: recette
+
+    permissions:
+      contents: read
+      packages: read
+
+    env:
+      VERSION: ${{ needs.image.outputs.version }}
+      IMAGE_REF: ghcr.io/${{ github.repository }}@${{ needs.image.outputs.digest }}
+
+    steps:
+      - name: Checkout du code
+        uses: actions/checkout@v4
+
+      - name: Connexion à GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Télécharger l'image
+        run: docker pull "$IMAGE_REF"
+
+      - name: Déployer en recette
+        run: bash scripts/deploy.sh recette "$IMAGE_REF"
+
+      - name: Test de fumée
+        run: bash scripts/smoke-test.sh "$VERSION"
+
+
+  # 3. Déploiement en production
+  deploy-production:
+    name: Déploiement en production
+    needs: [image, deploy-recette]
+    runs-on: ubuntu-latest
+    environment: production
+
+    permissions:
+      contents: read
+      packages: read
+
+    env:
+      VERSION: ${{ needs.image.outputs.version }}
+      IMAGE_REF: ghcr.io/${{ github.repository }}@${{ needs.image.outputs.digest }}
+
+    steps:
+      - name: Checkout du code
+        uses: actions/checkout@v4
+
+      - name: Connexion à GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Télécharger l'image
+        run: docker pull "$IMAGE_REF"
+
+      - name: Déployer en production
+        run: bash scripts/deploy.sh production "$IMAGE_REF"
+
+      - name: Test de fumée
+        run: bash scripts/smoke-test.sh "$VERSION"
+
+      - name: Résumé du déploiement
+        run: |
+          {
+            echo "## Déploiement en production"
+            echo ""
+            echo "- Image : \`$IMAGE_REF\`"
+            echo "- Version : \`$VERSION\`"
+            echo "- Commit : \`${GITHUB_SHA}\`"
+            echo "- Environnement : production"
+            echo "- Statut : succès"
+          } >> "$GITHUB_STEP_SUMMARY"
