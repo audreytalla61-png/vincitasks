@@ -1,4 +1,3 @@
-
 name: Rollback - VinciTasks
 
 on:
@@ -22,7 +21,6 @@ jobs:
 
     env:
       VERSION: ${{ inputs.version }}
-      IMAGE: ghcr.io/${{ github.repository }}:${{ inputs.version }}
 
     steps:
       - name: Checkout du code
@@ -40,8 +38,21 @@ jobs:
 
       - name: Télécharger l'image à restaurer
         run: |
-          echo "Recherche de l'image :$IMAGE"
+          VERSION="$(echo "$VERSION" | xargs)"
+
+          if [[ ! "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "Erreur : format de version invalide : $VERSION"
+            exit 1
+          fi
+
+          IMAGE="ghcr.io/${GITHUB_REPOSITORY}:${VERSION}"
+
+          echo "Recherche de l'image : $IMAGE"
+
           docker pull "$IMAGE"
+
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+          echo "IMAGE=$IMAGE" >> "$GITHUB_ENV"
 
       - name: Déployer l'ancienne version
         run: bash scripts/deploy.sh production "$IMAGE"
