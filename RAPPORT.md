@@ -188,11 +188,17 @@ Cette configuration évite de consommer inutilement des ressources GitHub Action
 
 ## Jour 2 – Build, versionnement et déploiement continu
 Étape 2 · Tester en local
+
 ![alt text](VERIF2.png)
+
 Étape 3 · Publier l'image depuis le pipeline
+
 ![alt text](etp3ver.png) 
+
 ![alt text](<etap3 verf.png>)
+
  ![alt text](<validation etap3.png>)
+
 ![alt text](etp3.png)
 
 Étape 4 – Première version
@@ -203,7 +209,9 @@ avec le tag Git v1.0.0.
 Le push du tag a déclenché automatiquement le pipeline CD.
 La construction et la publication de l'image Docker ont réussi
 en 44 secondes.
-![alt text](etap4V.png) 
+
+![alt text](etap4V.png)
+
 ![alt text](etap4.png)
 
 Étape 5 · Créer les environnements
@@ -221,6 +229,7 @@ en 44 secondes.
 Étape 8 · Release automatique
 
 ![alt text](<etap8 v1.1.0.png>)
+
  ![alt text](etap8.png)
 
  Étape 9 · Workflow de retour arrière
@@ -233,7 +242,7 @@ en 44 secondes.
 Décision d'incident	                09h30
 Test de fumée réussi	            09h34
 Temps de restauration	            4 minutes
- ![alt text](etap10.png)
+ ![alt text](/etap10.png)
 
 
 
