@@ -40,7 +40,7 @@ jobs:
 
       - name: Télécharger l'image à restaurer
         run: |
-          echo "Recherche de l'image : $IMAGE"
+          echo "Recherche de l'image :$IMAGE"
           docker pull "$IMAGE"
 
       - name: Déployer l'ancienne version
