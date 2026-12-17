@@ -245,7 +245,21 @@ Temps de restauration	            4 minutes
  ![alt text](/etap10.png)
 
 
-
 ## Jour 3 – Sécurité dans le pipeline (secrets, SAST, SCA)  
+Étape 1 · Inventaire des secrets
+
+Fichier et ligne	Règle Gitleaks	Résultat	            Justification
+app/config.py:10	generic-api-key	Secret détecté	        Une clé d'accès est écrite directement dans le code source.
+app/config.py:10	generic-api-key	Même secret détecté	    La même clé apparaît dans un autre commit 
+
+                                                                    l'historique Git.
+
+Étape 2 · Procédure de remédiation 
+
+1. Révoquer immédiatement les secrets exposés
+2. Vérifier l'absence d'utilisation frauduleuse
+3. Prévenir les futures expositions
+
+Étape 3 · Externaliser les secrets
 
 ## Jour 4 – DAST, non-régression, performance du pipeline
