@@ -11,4 +11,6 @@ docker rm -f "vincitasks-${ENV_NAME}" >/dev/null 2>&1 || true
 docker run -d \
   --name "vincitasks-${ENV_NAME}" \
   -p 8000:8000 \
+  -e STORAGE_SECRET_ACCESS_KEY="${STORAGE_SECRET_ACCESS_KEY}" \
+  -e SECRET_KEY="${SECRET_KEY}" \
   "${IMAGE}"

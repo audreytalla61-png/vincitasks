@@ -115,6 +115,7 @@ Cette durée est importante pour l'équipe car elle permet de détecter rapideme
 
 La modification a ensuite été annulée avec la commande git revert HEAD, puis envoyée sur GitHub. Le pipeline a ainsi pu être relancé avec le test corrigé.
 ![alt text](<etape 9Q3.png>)
+![alt text](<Capture d'écran 2026-12-15 160504.png>)
 Étape 10 – Deux jobs et matrice Python
 
 Le workflow a été amélioré avec deux jobs distincts :
@@ -140,6 +141,7 @@ L'utilisation d'une matrice permet de vérifier la compatibilité du projet avec
 Le rapport JUnit est archivé avec actions/upload-artifact@v4, même si les tests échouent, grâce à la condition if: always().
 
 ![alt text](<tpc etape 10-1.png>)
+![alt text](<tpc etape 10.png>)
 Étape 11 – Mise en cache des dépendances
 
 Le cache pip a été activé avec actions/setup-python@v5.
@@ -185,6 +187,64 @@ Cette configuration évite de consommer inutilement des ressources GitHub Action
 
 
 ## Jour 2 – Build, versionnement et déploiement continu
+Étape 2 · Tester en local
+
+![alt text](VERIF2.png)
+
+Étape 3 · Publier l'image depuis le pipeline
+
+![alt text](etp3ver.png) 
+
+![alt text](<etap3 verf.png>)
+
+ ![alt text](<validation etap3.png>)
+
+![alt text](etp3.png)
+
+Étape 4 – Première version
+
+La première version livrable de l'application a été créée
+avec le tag Git v1.0.0.
+
+Le push du tag a déclenché automatiquement le pipeline CD.
+La construction et la publication de l'image Docker ont réussi
+en 44 secondes.
+
+![alt text](etap4V.png)
+
+![alt text](etap4.png)
+
+Étape 5 · Créer les environnements
+
+![alt text](eta5.png)
+
+Étape 6 · Jobs de déploiement
+
+![alt text](etap6.png)
+
+Étape 7 · Dérouler le processus complet
+
+![alt text](etap7.png)
+
+Étape 8 · Release automatique
+
+![alt text](<etap8 v1.1.0.png>)
+
+ ![alt text](etap8.png)
+
+ Étape 9 · Workflow de retour arrière
+
+ ![alt text](etap9.png)
+
+ Étape 10 · Exercice d'incident 
+ Exemple fictif :
+Événement	                        Heure
+Décision d'incident	                09h30
+Test de fumée réussi	            09h34
+Temps de restauration	            4 minutes
+ ![alt text](/etap10.png)
+
+
 
 ## Jour 3 – Sécurité dans le pipeline (secrets, SAST, SCA)  
 

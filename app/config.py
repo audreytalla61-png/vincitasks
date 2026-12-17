@@ -1,5 +1,8 @@
 import os
 
+STORAGE_SECRET_ACCESS_KEY = os.environ.get("STORAGE_SECRET_ACCESS_KEY", "")
+SECRET_KEY = os.environ.get("SECRET_KEY", "")
+
 
 class Config:
     DATABASE = os.environ.get("VINCITASKS_DB", "vincitasks.db")

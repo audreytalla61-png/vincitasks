@@ -109,6 +109,7 @@ jobs:
     env:
       VERSION: ${{ needs.image.outputs.version }}
       IMAGE_REF: ghcr.io/${{ github.repository }}@${{ needs.image.outputs.digest }}
+      SECRET_KEY: ${{ secrets.SECRET_KEY }}
 
     steps:
       - name: Checkout du code
