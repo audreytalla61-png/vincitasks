@@ -1,0 +1,10 @@
+name: DAST 
+
+on:
+  workflow_run:
+    workflows: ["CD"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {} 

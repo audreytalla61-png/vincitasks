@@ -151,7 +151,7 @@ Cette configuration permet de réutiliser les dépendances précédemment télé
 
 Les durées relevées sont :
 ![alt text](<etape 11-1.png>)
-![alt text](etape111-1.png)
+![alt text](capture./etape111-1.png)
 
 ### Étape 12 – Rendre le pipeline obligatoire
 
