@@ -25,9 +25,15 @@ JOBS:
 
       - name: image build 
         run: docker build -t dast:latest .
-      - name: image run 
+      - name: Run container and create task
         run: |
-          docker run -d --name dast -p 8080:8080 dast:latest
+          docker run -d --name dast-app -p 8000:8000 vincitasks:dast
+          for i in $(seq 1 30); do
+            if curl -sf http://localhost:8000/health; then
+              break
+            fi
+            sleep 1
+          done
           curl -sf -X POST http://localhost:8000/tasks \
             -H "Content-Type: application/json" \
             -d '{"title": "test"}'
@@ -48,3 +54,61 @@ JOBS:
           retention-days: 90
           if-no-files-found: error
       
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
