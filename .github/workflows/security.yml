@@ -103,7 +103,7 @@ jobs:
         run: pip-audit -r requirements.txt
 
       - name: Scanner le système de fichiers avec Trivy
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           scan-type: fs
           scan-ref: .
@@ -128,7 +128,7 @@ jobs:
         run: docker build -t vincitasks:local .
 
       - name: Générer le SBOM CycloneDX
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           scan-type: image
           image-ref: vincitasks:local
@@ -137,7 +137,7 @@ jobs:
           exit-code: '0'
 
       - name: Scanner l'image Docker avec Trivy
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           scan-type: image
           image-ref: vincitasks:local
