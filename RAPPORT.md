@@ -4,7 +4,7 @@ Nom(s) :audrey bertille medjou
 Dépôt : https://github.com/audreytalla61-png
 
 ## Jour 1 – Contrôle des changements et premier pipeline
-Étape 1 · Créer le dépôt
+### Étape 1 · Créer le dépôt
 $ pytest
 ================================================================= test session starts ==================================================================
 platform win32 -- Python 3.13.0, pytest-8.3.3, pluggy-1.7.0
@@ -19,7 +19,7 @@ tests\test_tasks.py ......                                                      
 $ ruff check . 
 All checks passed!
 (.venv) 
-Étape 3 et 4 – Protection de la branche principale
+### Étape 3 et 4 – Protection de la branche principale
 
 Un Ruleset a été créé afin de protéger la branche principale main. Son statut est défini sur Active.
 
@@ -43,7 +43,7 @@ Les règles de protection configurées sont :
 
 -Le nombre d'approbations obligatoires est configuré conformément à la situation de travail : 1 en binôme ou 0 en travail individuel, avec une relecture par un autre contributeur.
 ![alt text](<Capture d'écran 2026-12-15 154351.png>)
-Étape 5 – Création d'une Pull Request
+### Étape 5 – Création d'une Pull Request
 
 Une nouvelle fonctionnalité a été développée sur la branche feat/priorite-taches.
 
@@ -67,11 +67,11 @@ tests/test_tasks.py : ajout de tests pour vérifier la priorité par défaut et 
 
 ![alt text](<Capture d'écran 2026-12-15 160504.png>)
 
-Étape 6 – Bilan des règles de protection
+### Étape 6 – Bilan des règles de protection
 
 Les règles configurées permettent de sécuriser la branche principale, de limiter les modifications non vérifiées et d'améliorer la qualité des contributions.
 
-Étape 7 – Création du workflow CI
+### Étape 7 – Création du workflow CI
 
 Un workflow GitHub Actions a été créé dans le fichier .github/workflows/ci.yml.
 
@@ -90,7 +90,8 @@ de vérifier la qualité du code avec Ruff ;
 d'exécuter les tests automatisés avec Pytest ;
 
 de générer un rapport de tests au format JUnit.
-Étape 8 – Observation de l'exécution
+
+### Étape 8 – Observation de l'exécution
 
 Après le push et la création de la Pull Request, j'ai observé l'exécution du workflow dans GitHub Actions.
 
@@ -151,7 +152,8 @@ Cette configuration permet de réutiliser les dépendances précédemment télé
 Les durées relevées sont :
 ![alt text](<etape 11-1.png>)
 ![alt text](etape111-1.png)
-Étape 12 – Rendre le pipeline obligatoire
+
+### Étape 12 – Rendre le pipeline obligatoire
 
 Dans le Ruleset de la branche main, la règle Require status checks to pass a été activée.
 
@@ -171,7 +173,8 @@ Une Pull Request contenant un test volontairement cassé permet de vérifier que
 ![alt text](ETAP112-1.png)
 
 ![alt text](etap12-1.png)
-Étape 13 – Badge CI et annulation des exécutions obsolètes
+
+### Étape 13 – Badge CI et annulation des exécutions obsolètes
 
 Un badge CI a été ajouté en haut du fichier README.md afin d'afficher l'état du workflow directement sur la page d'accueil du projet.
 
@@ -187,11 +190,12 @@ Cette configuration évite de consommer inutilement des ressources GitHub Action
 
 
 ## Jour 2 – Build, versionnement et déploiement continu
-Étape 2 · Tester en local
+
+### Étape 2 · Tester en local
 
 ![alt text](VERIF2.png)
 
-Étape 3 · Publier l'image depuis le pipeline
+### Étape 3 · Publier l'image depuis le pipeline
 
 ![alt text](etp3ver.png) 
 
@@ -201,7 +205,7 @@ Cette configuration évite de consommer inutilement des ressources GitHub Action
 
 ![alt text](etp3.png)
 
-Étape 4 – Première version
+### Étape 4 – Première version
 
 La première version livrable de l'application a été créée
 avec le tag Git v1.0.0.
@@ -214,29 +218,29 @@ en 44 secondes.
 
 ![alt text](etap4.png)
 
-Étape 5 · Créer les environnements
+### Étape 5 · Créer les environnements
 
 ![alt text](eta5.png)
 
-Étape 6 · Jobs de déploiement
+### Étape 6 · Jobs de déploiement
 
 ![alt text](etap6.png)
 
-Étape 7 · Dérouler le processus complet
+### Étape 7 · Dérouler le processus complet
 
 ![alt text](etap7.png)
 
-Étape 8 · Release automatique
+### Étape 8 · Release automatique
 
 ![alt text](<etap8 v1.1.0.png>)
 
  ![alt text](etap8.png)
 
- Étape 9 · Workflow de retour arrière
+### Étape 9 · Workflow de retour arrière
 
  ![alt text](etap9.png)
 
- Étape 10 · Exercice d'incident 
+### Étape 10 · Exercice d'incident 
  Exemple fictif :
 Événement	                        Heure
 Décision d'incident	                09h30
@@ -246,7 +250,7 @@ Temps de restauration	            4 minutes
 
 
 ## Jour 3 – Sécurité dans le pipeline (secrets, SAST, SCA)  
-Étape 1 · Inventaire des secrets
+### Étape 1 · Inventaire des secrets
 
 Fichier et ligne	Règle Gitleaks	Résultat	            Justification
 app/config.py:10	generic-api-key	Secret détecté	        Une clé d'accès est écrite directement dans le code source.
@@ -254,12 +258,121 @@ app/config.py:10	generic-api-key	Même secret détecté	    La même clé appara
 
                                                                     l'historique Git.
 
-Étape 2 · Procédure de remédiation 
+### Étape 2 · Procédure de remédiation 
 
 1. Révoquer immédiatement les secrets exposés
 2. Vérifier l'absence d'utilisation frauduleuse
 3. Prévenir les futures expositions
 
-Étape 3 · Externaliser les secrets
+### Étape 3 · Externaliser les secrets
+
+![alt text](capture/tp3et3.png)
+
+### Étape 4 · gitleaks en CI et en pre-commit
+
+![alt text](capture/etap4tpA.png)
+
+### Étape 5 · Durcir les workflows
+
+![alt text](capture/etap5tp3.png)
+
+### Étape 6 · Dependabot
+
+![alt text](capture/etap6tp3.png)
+
+
+### Étape 8 · Rendre les contrôles obligatoires
+Report Summary
+
+┌──────────────────────────────────────────────────────────────────────────────────┬────────────┬─────────┬─────────────────┐
+│                                      Target                                      │    Type    │ Secrets │ Vulnerabilities │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────┼─────────────────┤
+│ vincitasks:local (debian 13.8)                                                   │   debian   │    -    │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────┼─────────────────┤
+│ install/lib/python3.12/site-packages/PyYAML-6.0.2.dist-info/METADATA             │ python-pkg │    -    │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────┼─────────────────┤
+│ install/lib/python3.12/site-packages/blinker-1.9.0.dist-info/METADATA            │ python-pkg │    -    │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────┼─────────────────┤
+│ install/lib/python3.12/site-packages/certifi-2026.11.20.dist-info/METADATA       │ python-pkg │    -    │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────┼─────────────────┤
+│ install/lib/python3.12/site-packages/charset_normalizer-3.5.3.dist-info/METADATA │ python-pkg │    -    │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────┼─────────────────┤
+│ install/lib/python3.12/site-packages/click-8.5.1.dist-info/METADATA              │ python-pkg │    -    │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────┼─────────────────┤
+│ install/lib/python3.12/site-packages/flask-3.1.3.dist-info/METADATA              │ python-pkg │    -    │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────┼─────────────────┤
+│ install/lib/python3.12/site-packages/gunicorn-22.0.0.dist-info/METADATA          │ python-pkg │    -    │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────┼─────────────────┤
+│ install/lib/python3.12/site-packages/idna-3.22.dist-info/METADATA                │ python-pkg │    -    │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────┼─────────────────┤
+│ install/lib/python3.12/site-packages/itsdangerous-2.2.0.dist-info/METADATA       │ python-pkg │    -    │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────┼─────────────────┤
+│ install/lib/python3.12/site-packages/jinja2-3.1.6.dist-info/METADATA             │ python-pkg │    -    │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────┼─────────────────┤
+│ install/lib/python3.12/site-packages/markupsafe-3.0.4.dist-info/METADATA         │ python-pkg │    -    │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────┼─────────────────┤
+│ install/lib/python3.12/site-packages/packaging-26.4.dist-info/METADATA           │ python-pkg │    -    │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────┼─────────────────┤
+│ install/lib/python3.12/site-packages/pip-25.0.1.dist-info/METADATA               │ python-pkg │    -    │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────┼─────────────────┤
+│ install/lib/python3.12/site-packages/requests-2.33.0.dist-info/METADATA          │ python-pkg │    -    │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────┼─────────────────┤
+│ install/lib/python3.12/site-packages/urllib3-2.8.1.dist-info/METADATA            │ python-pkg │    -    │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────┼─────────────────┤
+│ install/lib/python3.12/site-packages/werkzeug-3.1.9.dist-info/METADATA           │ python-pkg │    -    │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────┼─────────────────┤
+│ usr/local/lib/python3.12/site-packages/pip-25.0.1.dist-info/METADATA             │ python-pkg │    -    │        0        │
+└──────────────────────────────────────────────────────────────────────────────────┴────────────┴─────────┴─────────────────┘
+Legend:
+- '-': Not scanned
+- '0': Clean (no security findings detected)
+![alt text](<capture/validation etap9TP3C.png>)
+
+### Étape 10 – Mise à jour des dépendances
+
+Les dépendances Python ont été mises à jour dans `requirements.txt` afin d'utiliser des versions ne présentant aucune vulnérabilité connue lors de l'audit.
+
+**Vérifications effectuées :**
+
+- `pip-audit -r requirements.txt` : aucune vulnérabilité connue détectée.
+- `pytest -v` : les 9 tests passent avec succès, dont les 3 tests de sécurité.
+- `pip check` : aucune dépendance incompatible ou manquante.
+
+**Résultat :** les dépendances sont cohérentes, l'audit est propre et les tests fonctionnels et de sécurité sont validés.
+![alt text](capture/ETAP10TP3C.png) 
+![alt text](capture/etap10tp3.png) 
+![alt text](<capture/valdation etap0TP3C.png>)
+
+### Étape 11 · Documenter une exception
+Création du fichier .trivyignore à la racine du projet.
+
+Une exception fictive a été ajoutée sous forme de commentaire afin de démontrer le format attendu :
+
+Identifiant : CVE-2099-00001 (fictif).
+
+Justification : démonstration du mécanisme d'exception.
+
+Validation : responsable sécurité du projet (à renseigner).
+
+Expiration : 17 janvier 2027, soit 30 jours maximum après sa création.
+
+L'exception reste commentée et n'est donc pas appliquée au scan. Aucune vulnérabilité réelle n'est masquée par cet exemple.
+
+### Étape 12 – Matrice de conformité PSSI
+
+| Règle | Contrôle automatisé | Où dans le pipeline | Preuve produite | Limite ou risque résiduel |
+|---|---|---|---|---|
+| R1 | Oui – Gitleaks détecte les secrets dans le dépôt. | Workflow `security.yml`, job `secrets`. | Rapport d'exécution Gitleaks réussi. | La détection ne garantit pas la révocation d'un secret exposé. La rotation doit être réalisée manuellement sous 24 h. |
+| R2 | Non couverte – La revue humaine et l'approbation avant déploiement ne sont pas garanties par le pipeline seul. | Pull Request vers `main`, avec protection de branche à configurer. | Workflow déclenché sur les Pull Requests. | Proposition : imposer une approbation par une personne distincte de l'auteur et interdire le déploiement avant validation. |
+| R3 | Oui – Audit des dépendances et analyse des vulnérabilités de l'image. | Workflow `security.yml`, jobs `sca` et `image`. | Résultats `pip-audit` et Trivy ; aucune vulnérabilité Python connue détectée lors du dernier audit. | Les vulnérabilités sans correctif disponible peuvent subsister et nécessitent une surveillance. |
+| R4 | Partiellement couverte – Bandit bloque les anomalies de sévérité moyenne ou supérieure ; Semgrep est exécuté mais non bloquant. | Workflow `security.yml`, jobs `bandit` et `sast`. | Exécution Bandit sans anomalie moyenne ou élevée ; rapport SARIF Semgrep. | Proposition : rendre Semgrep bloquant pour appliquer pleinement la règle R4. |
+| R5 | Oui – Image Docker basée sur une image minimale, exécution avec un utilisateur non privilégié et scan Trivy. | `Dockerfile`, job `image` du workflow `security.yml`. | Dockerfile et rapport d'analyse Trivy de l'image. | L'image de base et ses paquets système peuvent encore présenter des vulnérabilités sans correctif disponible. |
+| R6 | Oui – Génération d'un SBOM au format CycloneDX. | Workflow `security.yml`, job `image`. | Fichier `sbom.cdx.json` archivé comme artefact pendant 90 jours. | La conservation et l'exploitation du SBOM au-delà de cette durée ne sont pas garanties. |
+| R7 | Partiellement couverte – Permissions GitHub Actions limitées au strict nécessaire et utilisation de variables d'environnement pour les secrets. | Déclarations `permissions` dans les workflows et configuration de l'application. | Fichiers YAML des workflows et `app/config.py`. | La gestion complète des secrets dans un coffre dédié et la vérification de tous les comptes techniques restent à formaliser. |
+| R8 | Partiellement couverte – Fichier `.trivyignore` prévu pour documenter les dérogations. | Racine du dépôt, fichier `.trivyignore`. | Fichier `.trivyignore` et documentation de l'exception dans `RAPPORT.md`. | Aucune dérogation réelle ne doit être appliquée sans justification, validation du RSSI et expiration sous 30 jours. |
+| R9 | Non couverte – Aucun test dynamique automatisé en environnement de recette n'est actuellement démontré. | Environnement de recette, hors pipeline actuel. | Les tests `pytest` vérifient certains comportements de sécurité, mais ne constituent pas un test DAST en recette. | Proposition : intégrer OWASP ZAP sur une application déployée en recette avant la mise en production. |
+| R10 | Partiellement couverte – Le SBOM est conservé pendant 90 jours comme artefact. | Workflow `security.yml`, étape d'archivage du SBOM. | Configuration `retention-days: 90`. | La conservation des journaux GitHub Actions pendant au moins 90 jours reste à vérifier dans les paramètres du dépôt. |
+
+**Bilan :** le pipeline automatise plusieurs contrôles de sécurité, notamment la détection des secrets, l'analyse des dépendances, l'analyse statique et le scan des images Docker. Certaines exigences restent partielles ou non couvertes et nécessitent des mesures complémentaires, notamment la revue humaine des Pull Requests, les tests dynamiques en recette et la conservation des preuves.
 
 ## Jour 4 – DAST, non-régression, performance du pipeline

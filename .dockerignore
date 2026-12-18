@@ -6,3 +6,21 @@ __pycache__
 .pytest_cache
 .ruff_cache
 *.pyc
+# Fichiers Python temporaires
+**/__pycache__/
+*.py[cod]
+*.pyo
+
+# Environnements virtuels
+.venv/
+venv/
+
+# Git
+.git/
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+.git/
+.pytest_cache/
