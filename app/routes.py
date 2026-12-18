@@ -18,7 +18,10 @@ def _to_dict(row):
 
 @bp.get("/health")
 def health():
-    return jsonify(status="ok", version=current_app.config["APP_VERSION"])
+    return jsonify(
+        status="ok",
+        version=current_app.config["APP_VERSION"]
+    )
 
 
 @bp.get("/tasks")
@@ -26,7 +29,8 @@ def list_tasks():
     rows = get_db().execute(
         "SELECT * FROM tasks ORDER BY id"
     ).fetchall()
-    return jsonify([_to_dict(r) for r in rows])
+
+    return jsonify([_to_dict(row) for row in rows])
 
 
 @bp.post("/tasks")
@@ -38,6 +42,7 @@ def create_task():
         return jsonify(error="Le champ 'title' est obligatoire"), 400
 
     db = get_db()
+
     cur = db.execute(
         "INSERT INTO tasks (title) VALUES (?)",
         (title,)
@@ -68,6 +73,7 @@ def get_task(task_id):
 @bp.post("/tasks/<int:task_id>/done")
 def complete_task(task_id):
     db = get_db()
+
     cur = db.execute(
         "UPDATE tasks SET done = 1 WHERE id = ?",
         (task_id,)
@@ -84,16 +90,28 @@ def complete_task(task_id):
 def search_tasks():
     q = request.args.get("q", "")
 
-    query = "SELECT * FROM tasks WHERE title LIKE ?"
-    rows = get_db().execute(query, (f"%{q}%",)).fetchall()
+    rows = get_db().execute(
+        "SELECT * FROM tasks WHERE title LIKE ?",
+        (f"%{q}%",)
+    ).fetchall()
 
-    return jsonify([_to_dict(r) for r in rows])
+    return jsonify([_to_dict(row) for row in rows])
 
 
 @bp.post("/tasks/import")
 def import_tasks():
     """Importe une liste de tâches au format YAML."""
-    data = yaml.safe_load(request.get_data(as_text=True))
+    try:
+        data = yaml.safe_load(request.get_data(as_text=True))
+    except yaml.YAMLError:
+        return jsonify(
+            error="Document YAML invalide ou non autorisé"
+        ), 400
+
+    if data is not None and not isinstance(data, list):
+        return jsonify(
+            error="Le document YAML doit contenir une liste"
+        ), 400
 
     db = get_db()
 
