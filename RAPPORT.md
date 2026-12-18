@@ -326,6 +326,7 @@ Report Summary
 Legend:
 - '-': Not scanned
 - '0': Clean (no security findings detected)
+![alt text](<capture/validation etap9TP3C.png>)
 
 ### Étape 10 – Mise à jour des dépendances
 
