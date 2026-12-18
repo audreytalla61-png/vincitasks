@@ -7,4 +7,44 @@ on:
     branches: [main]
   workflow_dispatch:
 
-permissions: {} 
+permissions: {}
+
+JOBS:
+  dast:
+    name: DAST 
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+
+    steps:
+      - name: Checkout du code
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+
+      - name: image build 
+        run: docker build -t dast:latest .
+      - name: image run 
+        run: |
+          docker run -d --name dast -p 8080:8080 dast:latest
+          curl -sf -X POST http://localhost:8000/tasks \
+            -H "Content-Type: application/json" \
+            -d '{"title": "test"}'
+      - name: DAST Scan
+        run: |  
+          chmod a+w "$PWD"
+          docker run --rm --network host -v "$PWD:/zap/wrk:rw" ghcr.io/zaproxy/zaproxy:stable \
+          zap-baseline.py -t http://localhost:8000/tasks -c zap-rules.tsv \
+          -r zap-rapport.html -J zap-rapport.json -I
+
+      - name: Archiver dast (90 jours)
+        uses: actions/upload-artifact@v4
+        with:
+          name: dast-rapport
+          path: |
+            zap-rapport.html
+            zap-rapport.json
+          retention-days: 90
+          if-no-files-found: error
+      
